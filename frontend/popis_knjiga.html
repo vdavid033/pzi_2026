@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://www.w3schools.com/w3css/6/w3.css">
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
     <title>Popis knjiga</title>
 </head>
 <body>
@@ -21,10 +22,30 @@
         <h2>Popis knjiga</h2>
     
         <div>Popis knjiga u knjižnici</div>
+
+        <table id="knjige"></table>
     </div>
     <footer class="w3-container w3-blue">
         Projekt iz kolegija Programiranje za internet 
     </footer>
-
+    
+    <script>
+        axios.get('http://localhost:3000/api/dohvati_knjige')
+            .then(response => {
+                const knjige = response.data;
+                let output = ""
+                for (let i=0; i<knjige.length; i++) {
+                    //output += "<div>"+knjige[i].naslov+"</div>";
+                    output += "<tr><td>"+knjige[i].autor+"</td>"+
+                        "<td>"+knjige[i].naslov+"</td>"+
+                        "<td><img src='"+knjige[i].slika+"'></td></tr>";
+                }
+                console.log(output);
+                document.getElementById('knjige').innerHTML = output;
+            })
+            .catch(error => {
+                console.log("error", error)
+            })
+    </script>
 </body>
 </html>
